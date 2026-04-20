@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment</title>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Bookstore Payment</h2>
+        <form id="payment-form" method="POST" action="{% url 'payment_view' %}">
+            {% csrf_token %}
+            <label for="card-element">Enter your card details:</label>
+            <div id="card-element"></div>
+            <input type="hidden" name="amount" value="50"> <!-- Replace with dynamic value -->
+            <button type="submit">Pay $50</button>
+        </form>
+        <div id="card-errors" role="alert"></div>
+    </div>
+
+    <script>
+        const stripe = Stripe('{{ key }}');
+        const elements = stripe.elements();
+        const card = elements.create('card');
+        card.mount('#card-element');
+
+        card.on('change', function (event) {
+            const displayError = document.getElementById('card-errors');
+            if (event.error) {
+                displayError.textContent = event.error.message;
+            } else {
+                displayError.textContent = '';
+            }
+        });
+    </script>
+</body>
+</html>

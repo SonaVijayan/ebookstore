@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <title>Book Heaven</title>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+        <!-- Bootstrap CSS -->
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+        />
+        <script
+            src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js"
+            integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r"
+            crossorigin="anonymous"
+        ></script>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"
+            integrity="sha384-BBtl+eGJRgqQAUMxJ7pMwbEyER4l1g+O15P+16Ep7Q9Q+zqX6gSbd85u4mG4QzX+"
+            crossorigin="anonymous"
+        ></script>
+        <style>
+            .carousel-control-prev-icon,
+            .carousel-control-next-icon {
+              background-color: black; /* Change icon color to black */
+            }
+        </style>
+    </head>
+    <body>
+        <!-- Hero Section -->
+        <div class="hero bg-dark text-white d-flex align-items-center justify-content-center text-center" style="height: 100vh; background: linear-gradient(135deg, rgba(106, 17, 203, 0.8), rgba(255, 87, 34, 0.7), rgba(37, 117, 252, 0.8)), url('https://via.placeholder.com/1920x1080'); background-size: cover; background-position: center;">
+            <div class="container">
+                <h1 class="display-3 fw-bold text-shadow text-uppercase">Discover Your Next Adventure</h1>
+                <p class="mt-3 fs-4">Explore a world of stories, knowledge, and imagination. Your next great read awaits!</p>
+                <a href="{% url 'log' %}" class="btn btn-dark btn-lg mt-4">Browse Books</a>
+            </div>
+        </div>
+
+        <!-- Featured Sections -->
+        <div class="py-5" style="background: linear-gradient(135deg, rgba(255, 230, 0, 0.8), rgba(255, 87, 34, 0.8));">
+            <div class="container">
+                <h2 class="text-center text-uppercase text-dark mb-5">Explore Our Collection</h2>
+                <div class="row text-center">
+                    <div id="cardCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                        <div class="carousel-inner">
+                            <!-- Slide 1 -->
+                            <div class="carousel-item active">
+                                <div class="row text-center">
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-primary">Action and Adventure</h3>
+                                            <p>Dive into captivating worlds of action and adventure.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-warning">Horror</h3><br><br>
+                                            <p>Fall into a world of fear!!!</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-success">Mystery</h3><br>
+                                            <p>Spark the imagination in the world of mysteries.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-danger">Romance</h3><br>
+                                            <p>Feel and imagine the beauty of love through lines.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    
+                            <!-- Slide 2 -->
+                            <div class="carousel-item">
+                                <div class="row text-center">
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-info">Trading and Finance</h3>
+                                            <p>Discover the facts of trades and finance for tomorrow's world.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-secondary">Motivational Books</h3>
+                                            <p>Motivate yourself with empowering books and actionable insights.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-dark">Religious Books</h3><br>
+                                            <p>Walk into a world of beliefs and hopes.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-primary">Short Stories</h3><br>
+                                            <p>Small stories, big impacts—every word leaves a mark.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    
+                            <!-- Slide 3 -->
+                            <div class="carousel-item">
+                                <div class="row text-center justify-content-evenly">
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-warning">History</h3>
+                                            <p>Learn about the fascinating events that shaped our world.</p>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3 d-flex">
+                                        <div class="card p-4 d-flex flex-column">
+                                            <h3 class="text-success">Fictions</h3>
+                                            <p>Every story tells a truth, every chapter reveals a lesson.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Popular Books -->
+        <div class="py-5" style="background: linear-gradient(135deg, rgba(162, 92, 223, 0.8), rgba(34, 193, 195, 0.7));">
+            <div class="container-fluid">
+                <h2 class="text-center text-uppercase mb-5 text-dark">Popular Picks</h2>
+                <div id="popularPicksCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="3000">
+                    <div class="carousel-inner">
+                        <!-- First Slide -->
+                        <div class="carousel-item active">
+                            <div class="row g-4">
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="https://unleashedcounseling.com/wp-content/uploads/2021/05/179830746_1978550905640547_8485335410563688054_n.jpg" class="card-img-top" height="400px" alt="Book 1">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">YOU are a BADASS</h5>
+                                            <p class="card-text">A world of motivation.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="https://m.media-amazon.com/images/I/81SuY1L1FeL._UF1000,1000_QL80_.jpg" class="card-img-top" height="400px" alt="Book 2">
+                                        <div class="card-body text-center">
+                                        <h5 class="card-title">THE HUNGER GAMES</h5>
+                                            <p class="card-text">An adventureous ride thriller.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTTX-F-SVB4qxL1X3YQEOwJyE3YY6TAwQACuw&s" class="card-img-top" height="400px" alt="Book 3">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">THE CANTERVILLE GHOST</h5>
+                                            <p class="card-text">An journey of fear and illusions</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="https://m.media-amazon.com/images/I/71+khXHbe5L._AC_UF1000,1000_QL80_.jpg" class="card-img-top"height="400px" alt="Book 4">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">GONE GIRL</h5>
+                                            <p class="card-text">A mystery world you can't put down.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    
+                        <!-- Second Slide -->
+                        <div class="carousel-item">
+                            <div class="row g-4">
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="data:image/jpeg;base64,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vv8Ajh66G2LCwbVn9m3ZX957d5h+1VELUcfcAPkKXoxx17yT86aVyNDLrEek9w8NOT3bpH7HSBP3KiYrbL3LfRZLSrMk27eUmAAJygLHVB3SSNSYFQ1UDcAO6ugKlJeCe2JhLpS6rgaqyuBouqkkGetHf8DVtj9pdIoRVheqfrb8pzKAWICZmYgdk72aad2C6sQveQPnTL7Xsr9fMeSgn47vjU2uVeiOWObbxOSy3N+qPHefAfMVkalbRx7XmzHQDRV4AfieZ/kKi1tFWR59aprlcKKKKsYhS5JGmusR8qSu7L5TPh79P5+FAcMPGiun0kad45VzQG8+jbEHosQk7mRgO8OCf3V+FaS5vryPD4h7bZkZlYcVMHurQ7P9Mrq6XlDjmOq38D8KzlF5R20OojGOmRuidKr8fuim8Dt/D3hC3Ib9F+q38D4E07jFrNo74SUldMpyKsm225WDJYCM7nOxOZiSc8gjK7KBHV0INVzUzduhfaYDvIHzqLCWl5OGQzPyie4zNKVHf3kmo1zadof4gPdJ+QqK+3LfBXPuH4mraWZOrSjllkoA3UsVSPt5vq21HeSflFRrm2Lx+tHcAPjv+NToZnLq4LBplQncKbuXkX2nQd7CfdvrJ3b7t7Ts3eSfnTcVbtmT618I0tza9kfWLdyn/dFRbm3x9W2e8mPgBVJFLU6EYy6qo+SxubcuncFXuEn94kfCotzHXW33G7pge4UxRVkkjJ1JPLEiiloqSgUUUUAUUUUAUUUUAlFFFAFFE0ooAZKl4fal9BlW6wHKZHgDu8KjM8gCAI7+Pea5oSm1gevYy63tXGPiY9w0qPlrqigbuJFEUtFCAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooAooooD//Z" class="card-img-top" height="400px" alt="Book 5">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">THE BHAGAVAD GITA</h5>
+                                            <p class="card-text">A  account of trust and hope.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="https://m.media-amazon.com/images/I/71t4GuxLCuL.jpg" class="card-img-top" height="400px" alt="Book 6">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">THE SUBTLE ART OF NOT GIVING A F*CK</h5>
+                                            <p class="card-text">An insightful read for motivation</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoTYZxhv9Zbe8LrhpBeVNPZQmUD1ebKG--Uw&s" class="card-img-top" height="400px" alt="Book 7">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">THE FAULT IN OUR STARS</h5>
+                                            <p class="card-text">A heartwarming journey of love and loss.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="card h-100">
+                                        <img src="https://m.media-amazon.com/images/I/81j4C6j3dRL.jpg" class="card-img-top" height="400px" alt="Book 8">
+                                        <div class="card-body text-center">
+                                            <h5 class="card-title">THE LORD OF THE RINGS</h5>
+                                            <p class="card-text">A fascinating tale of science fiction and reality.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-dark text-white text-center py-4">
+            <p>&copy; 2024 Book Heaven. All Rights Reserved.</p>
+        </footer>
+    </body>
+</html>

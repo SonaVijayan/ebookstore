@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Failed</title>
+</head>
+<body>
+    <div class="container">
+        <h2>Payment Failed</h2>
+        <p>{{ error }}</p>
+        <a href="{% url 'payment_view' %}">Try Again</a>
+    </div>
+</body>
+</html>

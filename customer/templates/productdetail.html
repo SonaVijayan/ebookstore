@@ -1,0 +1,76 @@
+{% extends 'navbar.html' %}  <!-- This must be the first tag -->
+{% load custom_filters %}
+  <!-- Load the custom filter after extends -->
+
+{% block nav %}
+<div class="d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="row p-2 container border shadow border-3" style="height: 100%; background-color: rgb(246, 181, 240);">
+        <div class="col d-flex justify-content-center align-items-center" style="max-width: 300px; overflow: hidden;">
+            <img src="{{ product.image.url }}" class="img-fluid" alt="" style="max-height: 400px; object-fit: cover;">
+        </div>
+        <div class="col d-flex flex-column justify-content-center">
+            <h1>{{ product.title }}</h1>
+            <h4>{{ product.description }}</h4>
+            <h6>RS: {{ product.price }}</h6>
+            <p>Category: {{ product.category }}</p>
+            
+            <!-- Rating Section -->
+<div class="product-rating">
+    <p>Rating:</p>
+    <div class="stars">
+        {% for i in star_range %}
+            {% if product.rating|star_full:i %}
+                <span class="star">&#9733;</span> <!-- Filled star -->
+            {% elif product.rating|star_half:i %}
+                <span class="star half">&#9733;</span> <!-- Half star -->
+            {% else %}
+                <span class="star">&#9734;</span> <!-- Empty star -->
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+          
+
+           
+            <div class="d-grid">
+                <a href="{% url 'addtocart' product.id %}" class="btn btn-outline-dark">
+                    Add to Cart
+                </a>
+            
+            </div>
+            <form method="post" action="{% url 'add_review' product.id %}">
+                {% csrf_token %}
+                {{ form.as_p }}
+      
+                <button type="submit" class="btn text-light d-flex justify-content-center mt-2" style="background-color: #ff4141;width: 250px;border-radius: 0px;height: 40px;">
+                    <b>Add Review And Rating</b></button>
+                <a href="{% url 'view_reviews' product.id %}">see all review</a>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Inline CSS for Rating Stars -->
+<style>
+    .stars {
+        display: inline-flex;
+        font-size: 24px;
+        color: #ffc107; /* Gold color for stars */
+        margin-left: 10px;
+    }
+
+    .stars .half {
+        background: linear-gradient(90deg, #ffc107 50%, #e4e5e9 50%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .review {
+        border: 1px solid #ddd;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+</style>
+{% endblock nav %}

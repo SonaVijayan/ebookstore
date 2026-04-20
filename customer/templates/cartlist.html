@@ -1,0 +1,74 @@
+{% extends 'navbar.html' %}
+
+{% block nav %}
+<h2 class="text-center my-4" style="font-weight: bold; color: brown; font-size: 35px;">Cart List</h2>
+
+{% if carts %}
+    {% if messages %}
+        {% for i in messages %}
+            {% if i.level == DEFAULT_MESSAGE_LEVELS.SUCCESS %}
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <strong>{{i}}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+            {% if i.level == DEFAULT_MESSAGE_LEVELS.WARNING %}
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>{{i}}</strong>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+
+    <!-- Table displaying cart items -->
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+            <thead class="thead-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Image</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Date and Time</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in carts %}
+                    <tr>
+                        <td>{{i.id}}</td>
+                        <td>{{i.product.title}}</td>
+                        <td><img src="{{i.product.image.url}}" height="150px" alt="{{i.product.title}}"></td>
+                        <td>RS:{{i.product.price}}</td>
+                        <td>
+                            <a href="{% url 'inc' i.id %}" class="btn btn-success">+</a>
+                            <span class="p-1 border">{{i.quantity}}</span>
+                            <a href="{% url 'dec' i.id %}" class="btn btn-danger">-</a>
+                        </td>
+                        <td>{{i.datetime}}</td>
+                        <td>
+                            <a href="{% url 'porder' i.id %}" class="btn btn-outline-primary mx-2" onclick="return confirm('Are you sure?')">
+                                Place Order
+                            </a>
+                            <a href="{% url 'deleteitem' i.id %}" class="btn btn-outline-danger">
+                                <i class="fa-solid fa-trash"></i>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Total Price -->
+    <div class="my-3">
+        <h3 class="text-center" style="font-weight: bold;">Total Price: RS:{{ total_price }}</h3>
+    </div>
+
+{% else %}
+    <h3 class="text-center text-warning my-4">No Items Added to Cart!</h3>
+{% endif %}
+
+{% endblock nav %}

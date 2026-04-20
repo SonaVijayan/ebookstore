@@ -1,0 +1,14 @@
+<!-- customer/templates/customer/order_confirmation.html -->
+
+{% extends 'navbar.html' %}
+
+{% block content %}
+  <h2>Order Confirmation</h2>
+  <p><strong>Order ID:</strong> {{ order.id }}</p>
+  <p><strong>Product:</strong> {{ order.product.title }}</p>
+  <p><strong>Quantity:</strong> {{ order.quantity }}</p>
+  <p><strong>Shipping Address:</strong> {{ order.shipping_address }}</p>
+  <p><strong>Delivery Type:</strong> {{ order.get_delivery_type_display }}</p>
+  <p><strong>Phone Number:</strong> {{ order.phone_number }}</p>
+  <p><strong>Status:</strong> {{ order.get_status_display }}</p>
+{% endblock %}
